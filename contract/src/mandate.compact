@@ -10,12 +10,11 @@ import CompactStandardLibrary;
 // approval on every action (defeats the point of delegating), or let whatever
 // it transacts with keep a record of everything it did on your behalf.
 //
-// This contract gets the enforcement without the record, adapted directly from
-// midnight-rxlimit's proven mechanism (github.com/tomiin/midnight-rxlimit):
-// a Merkle-committed grant, a caller-bound proof of membership, and a
-// nullifier for replay protection.
+// This contract gets the enforcement without the record, using standard
+// Midnight privacy patterns: a Merkle-committed grant, a caller-bound proof of
+// membership, and a nullifier for replay protection.
 //
-// TWO DELIBERATE DIFFERENCES FROM RXLIMIT (see README.md for the reasoning):
+// TWO DESIGN CHOICES (see README.md for the reasoning):
 //   1. The grant is durable, not single-use. An agent draws against its budget
 //      repeatedly until the period cap is hit. Replay protection instead
 //      applies per REQUEST, not per grant.
@@ -39,9 +38,8 @@ import CompactStandardLibrary;
 //   * A compromised agent device can still spend within its remaining budget.
 //   * This is authorization-only. It does not move real value — see README.
 //
-// Every hash below carries a domain separator, following RxLimit's own
-// hard-won rule: two values derived from the same secret for different
-// purposes must never collide.
+// Every hash below carries a domain separator: two values derived from the
+// same secret for different purposes must never collide.
 // =============================================================================
 
 // ---- public ledger state ----------------------------------------------------
@@ -55,7 +53,7 @@ export ledger agents: Map<Bytes<32>, Boolean>;
 
 // Commitments to every (agent, category) grant ever issued. Historic, so a
 // proof built before later grants were added stays valid. Durable — not
-// consumed on use, unlike RxLimit's per-prescription leaves.
+// consumed on use.
 export ledger authorized: HistoricMerkleTree<10, Bytes<32>>;
 
 // Nullifiers of individual purchase/action REQUESTS already processed. This
@@ -86,8 +84,7 @@ export ledger paidOrders: Map<Bytes<32>, Uint<64>>;
 witness localSecretKey(): Bytes<32>;
 
 // A unique id for the specific request currently being exercised — generated
-// fresh per purchase attempt, out of band, the same way a prescription serial
-// arrives from a prescriber in RxLimit.
+// fresh per purchase attempt, out of band.
 witness requestId(): Bytes<32>;
 
 // The Merkle path proving this agent's grant is in `authorized`.
@@ -188,8 +185,7 @@ export circuit registerAgent(agent: Bytes<32>): [] {
 }
 
 // Revoked agents are locked out immediately — checked live in exercise(),
-// not just here. This is the deliberate difference from RxLimit's
-// revokePrescriber, which only blocks future issuance.
+// not just here, so a revoked agent can't spend under grants it already holds.
 export circuit revokeAgent(agent: Bytes<32>): [] {
   assertPrincipal();
   agents.insert(disclose(agent), false);
@@ -245,12 +241,12 @@ export circuit exercise(category: Uint<16>, amount: Uint<64>, orderRef: Bytes<32
   // 1 + 2. Membership in `authorized` proves both, but only because of the
   // two asserts below together.
   //
-  // As in RxLimit: the witness runs on the caller's machine, so the path it
+  // The witness runs on the caller's machine, so the path it
   // returns is attacker-controlled, and merkleTreePathRoot hashes the path's
   // OWN leaf rather than the `leaf` derived above. Without binding them, a
   // caller could hand back any genuinely-issued agent's path and exercise a
-  // grant that was never issued to it. See merkle-leaf-binding-probe for the
-  // proof this matters.
+  // grant that was never issued to it. The regression test in
+  // test/mandate.test.ts shows this attack is refused.
   const leaf = grantLeaf(agent, category);
   const path = grantPath(leaf);
   assert(path.leaf == leaf, "Mandate: path does not match this agent's grant");

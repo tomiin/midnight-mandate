@@ -87,7 +87,7 @@ describe('Mandate — exercising', () => {
     expect(sim.getLedger().exercisedCount).toBe(1n);
   });
 
-  it('a NEW request against the same grant succeeds — unlike a single-use prescription', async () => {
+  it('a NEW request against the same grant succeeds (grants are reusable)', async () => {
     const { sim, category, agentSk } = await deploy({ limit: 200n });
     await sim.as('principal').issueAuthorization(agentId(agentSk), category);
 
@@ -166,8 +166,7 @@ describe('Mandate — domain separation', () => {
   });
 });
 
-// Regression test for the Merkle path-binding bug, carried over from
-// midnight-rxlimit (github.com/tomiin/merkle-leaf-binding-probe).
+// Regression test for the Merkle path-binding attack.
 //
 // The witness runs on the caller's machine, so `grantPath` is under their
 // control. Without binding the returned path to the leaf actually derived in

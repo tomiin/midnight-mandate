@@ -15,6 +15,14 @@ proof at all, so the contract refuses the payment and nothing is charged.
 office where an AI assistant books and pays for client trips with a Mandate
 proof on every payment.
 
+### Try it now (no install, no sign-up)
+
+- **Live demo:** [mandate-demo.tailcab20c.ts.net](https://mandate-demo.tailcab20c.ts.net/). Click **Try the demo**.
+  Midnight Preprod, test money, simulated suppliers, reset every night.
+- **Check a real payment on the ledger:** [Verify order NA-N32AZGI ($236)](https://mandate-demo.tailcab20c.ts.net/verify?c=cca849283f400c5d5f4513a787eac663965fa2901377bcd2664a22ac2d3fecaf&m=CheapAir%20%28simulated%29&o=NA-N32AZGI&a=236)
+- **Proof it's really zero-knowledge:** [ZK audit](docs/ZK-AUDIT.md). The deployed contract's 7 verifier keys
+  match the keys compiled from this source code.
+
 ## Wave 3 (Midnight Buildathon, Nov 2026)
 
 **[Demo video (4:42)](https://youtu.be/TmcFZa4_jSI)** ·
@@ -34,7 +42,7 @@ proof on every payment.
 | **Stack** | Compact 0.36.1 · Midnight.js 5.0.1 · Wallet SDK 2.0.1 · proof server 9.0.2 · Blockfrost Preprod indexer and RPC |
 
 Preprod moved to ledger 9 on Nov 9, 2026, in the middle of this wave. Mandate was migrated to the ledger 9 stack
-(the contract source didn't change) and redeployed there. To check the payment yourself, run the app on Preprod
+(the contract source didn't change) and redeployed there. To check the payment yourself, open the [live Verify link](https://mandate-demo.tailcab20c.ts.net/verify?c=cca849283f400c5d5f4513a787eac663965fa2901377bcd2664a22ac2d3fecaf&m=CheapAir%20%28simulated%29&o=NA-N32AZGI&a=236), or run the app on Preprod
 (`npm run serve:preprod`) and open its Verify page for order `NA-N32AZGI` at `CheapAir (simulated)` for $236: it
 recomputes the order reference and reads the public ledger.
 
@@ -53,12 +61,14 @@ the client's real names.*
 
 - **Order-bound payments (contract upgrade).** `exercise(category, amount, orderRef)` now records `orderRef → amount` in a new `paidOrders` ledger map and refuses a second payment for the same order. The merchant computes `orderRef = sha256("mandate:order:v1|merchant|orderId")` itself and checks its own order on the public ledger.
 - **Mandate Travel Lite, a travel back office** (simulated providers, clearly labelled): owner sign-in, clients and travellers, trips with the budget the client approved, over-budget bookings sent to **Approvals**, and invoices with who booked what and when.
-- **A built-in AI assistant** (bring your own Claude API key): it searches six providers, books inside a trip and pays with a Mandate proof, only after a human "yes".
-- **Any AI can use it.** An MCP server for Claude Desktop (`npm run mcp`) and a REST API with an OpenAPI spec (`npm run serve`, `/api/v1/openapi.json`).
+- **A built-in AI assistant** (Claude): it searches nine simulated providers, books inside a trip and pays with a Mandate proof, only after a human "yes". Testers get a daily message allowance, or use their own Claude key (kept in the browser tab, never stored).
+- **Any AI can use it.** An MCP server for Claude Desktop (`npm run mcp`) and a REST API with an OpenAPI spec (`/api/v1/openapi.json`). On the live demo, **Connect your own agent** issues a demo key for ChatGPT, Gemini, LangChain or any HTTP client.
 - **Privacy proxy.** Client, traveller and owner names become placeholders before anything reaches the AI provider, and are swapped back on the agency's machine. **AI view** shows exactly what the AI received.
 - **Public verification, no wallet.** Every invoice line has a **Verify** link that recomputes the order reference in the browser and reads the Midnight ledger. No names are shown or stored on chain.
 - **Encrypted backups on Lumera Cascade.** Records are sealed on the agency's machine (scrypt + AES-256-GCM) and stored on Cascade. Restore from the backup ID and passphrase.
-- **Tests and CI.** 21 contract tests (3 new) and 20 new agent tests (budget → Approvals, no double payment, privacy proxy), run by GitHub Actions on every push.
+- **Live public demo, hardened.** Guest sessions, owner actions only on the owner's own machine, rate and size limits, secrets masked in logs, one wallet action at a time, nightly reset.
+- **ZK audit.** [docs/ZK-AUDIT.md](docs/ZK-AUDIT.md): recompiled circuits match the committed ones, and the live contract's verifier keys match the source.
+- **Tests and CI.** 21 contract tests (3 new) and 41 agent tests (budget → Approvals, no double payment, privacy proxy, demo access rules), run by GitHub Actions on every push.
 
 ### Tested end to end (Nov 7, 2026, local Midnight network, shown in the video)
 
@@ -76,7 +86,7 @@ the client's real names.*
 <img src="docs/screenshots/06-wave3-verify.jpg" width="49%" alt="Verified: $768.00 paid for order NA-7B64LO7, checked against the public Midnight ledger">
 </p>
 
-Run it yourself: [docs/WAVE3.md](docs/WAVE3.md) (8 steps, about 20 minutes on a local Midnight network).
+Run your own copy: [docs/WAVE3.md](docs/WAVE3.md) (Midnight Preprod, ledger 9). The table above was recorded on a local Midnight network on Nov 7; the same flow now runs on Preprod.
 
 The full **Mandate Travel** edition adds staff accounts with roles and 2-step sign-in, a tamper-evident audit log, AI guardrails and misuse reporting, encrypted travel documents, saved assistant history and client statements. Those modules are not part of this open-source repository.
 
@@ -162,221 +172,6 @@ linkable to each other, but not to the agency or client. Hiding the amounts
 (private budgets) and making agents unlinkable are the next milestone. See
 [Honest limits](#honest-limits).
 
-## Wave 2 (Sep–Oct 2026): the contract live on Preprod
-
-Wave 2 shipped the Mandate contract and a 7-step walkthrough, run live on Midnight Preprod.
-
-**Try it without a wallet:** [tomiin.github.io/midnight-mandate](https://tomiin.github.io/midnight-mandate/)
-replays the real Preprod run, refusals included. ·
-**Wave 2 video (2 min, recorded live on Preprod):** [youtu.be/tt_2N3Ekv6U](https://youtu.be/tt_2N3Ekv6U) ·
-**Wave 2 deck:** [docs/deck/Mandate-Wave2-deck.pdf](docs/deck/Mandate-Wave2-deck.pdf)
-
-![Wave 2 on Preprod: steps 5 and 7 refused, over budget and agent fired](docs/screenshots/02-refusals-dark.png)
-
-
-| | |
-|---|---|
-| **Contract** | `5c7f2cc3e8d8bdc554ae3b3e5d65522705341e578c362da2261ab1c70f969757` |
-| **Explorer** | [View contract](https://preprod.midnightexplorer.com/contracts/0x5c7f2cc3e8d8bdc554ae3b3e5d65522705341e578c362da2261ab1c70f969757) |
-| **Deployed** | Sep 14, 2026, from the web UI in this repo |
-| **Full run** | Sep 17, 2026: all 7 walkthrough steps behaved as designed (table below) |
-| **Public ledger after the run** | 1 grant issued · 1 time exercised · period 1 · 0 active agents (1 revoked) |
-| **Cascade backup** | Action `88119`, Lumera tx `7F689ADB…50176011`, block 6,674,184 ([verify](#verifying-the-cascade-backups-yourself)) |
-
-| Step | Result |
-|---|---|
-| 1. Hire agent | done |
-| 2. Set $500 travel budget | done |
-| 3. Authorize | done |
-| 4. Book flight, $250 | done |
-| 5. Book hotel, $251 | **refused**: `category budget exceeded for this period` ($1 over) |
-| 6. Fire agent | done |
-| 7. Fired agent books $1 | **refused**: `agent is not currently authorized` |
-
-"Times exercised" reads 1, not 3: the two refusals never reached the chain.
-
-**Recorded run, Sep 30, 2026** (this is the one in the demo video): contract
-`49ef1c9bec0a0e5e8ab6214184842ea15b6d68c50b6654d12e7ebedfc19d55b9`, same 7 steps,
-same result: both refusals for their own reasons, and the ledger again reads
-1 grant · 1 time exercised · period 1 · 0 active agents (1 revoked). Cascade
-backup for this agent: action `88139`.
-
-The first deployment, `cb02871d…528fab10` (deploy tx
-`0x9de449e5…0a5bdb49`, block 2,551,824), is still on Preprod; the run above
-used the newer contract.
-
-Proving is wallet-delegated through the Midnight DApp Connector: the wallet
-holds the keys and builds the proofs, and the app only reads public state
-from the indexer. On Preprod today that still needs a local proof server,
-because the remote one rejects proofs this size (see below).
-
-## Running it
-
-> **Running the Wave 3 travel app (Mandate Travel Lite)?** Follow [docs/WAVE3.md](docs/WAVE3.md) (Preprod, ledger 9). This section covers the Wave 2 contract web UI and walkthrough, built on the ledger 8 stack that Preprod ran until 9 Nov 2026. To run it as it was, check out commit `7d7a8e1` (`git checkout 7d7a8e1`); the `ui/` and `api/` folders on `main` are kept for reference and are not part of the npm workspace any more.
-
-### What you need
-
-| | |
-|---|---|
-| **A Midnight wallet** | Lace, or any wallet implementing the DApp Connector API. |
-| **Set to Preprod** | The app requests `preprod`; a wallet on another network will refuse to connect and say so. |
-| **Some tNIGHT** | It is never spent. It generates the DUST that pays fees. 1,000 tNIGHT is ample. |
-| **A local proof server** | Required — see below. |
-| **Node 22+ and Docker** | Node to run the app, Docker for the proof server. |
-
-### The proof server requirement
-
-Lace defaults its Proof Server setting to **Remote**
-(`https://proof-server.preprod.midnight.network`). With that default, calling a
-circuit fails: the server accepts `GET /version` and `POST /check`, then
-returns **403 Forbidden** on `POST /prove`, served by `awselb/2.0` as HTML.
-That is a load balancer rejecting the request before it reaches the prover —
-most likely because the body is ~2.8 MB — not an error from the proving
-service, and not something a DApp can work around.
-
-Run a proof server locally instead. It reports version `8.1.0`, matching the
-version Preprod's own remote prover reports, so there is no version skew:
-
-```bash
-docker run -d --name midnight-proof-server -p 6300:6300 \
-  midnightntwrk/proof-server:8.1.0 -- midnight-proof-server -v
-
-curl -sf http://localhost:6300/health    # {"status":"ok",...}
-curl -sf http://localhost:6300/version   # 8.1.0
-```
-
-Then in Lace: **Settings → Midnight Settings → Proof Server → Local
-(`http://localhost:6300`)**.
-
-Proving happens entirely on your machine either way — the app never runs a
-proof server of its own and never sees your keys. It delegates proving to the
-wallet through the connector's `getProvingProvider`, so whichever prover you
-configure is the one that runs.
-
-### Start the app
-
-```bash
-npm install
-npm run build -w mandate-contract     # builds the TypeScript witnesses
-npm run build -w mandate-api
-cd ui
-npm run copy-contract-keys            # stages ZK assets into public/
-npm run dev
-```
-
-Open `http://localhost:5173`, connect your wallet, then either **Deploy to
-Preprod** for a contract you control, or paste an existing address to watch
-one read-only.
-
-### The walkthrough
-
-Seven steps, run in order. Five are real transactions; steps 5 and 7 are
-refusals that cost nothing, because the contract's asserts fire during local
-circuit execution before a transaction is ever constructed.
-
-| # | Step | Expected |
-|---|---|---|
-| 1 | Register the agent | on-chain |
-| 2 | Set a 500 cap on a category | on-chain |
-| 3 | Issue the authorization | on-chain |
-| 4 | Agent spends 200 | on-chain, succeeds |
-| 5 | Agent tries to spend 400 | **refused** — "category budget exceeded for this period" |
-| 6 | Revoke the agent | on-chain |
-| 7 | Revoked agent tries to spend 100 | **refused** — "agent is not currently authorized" |
-
-Afterwards the public ledger reads `grants issued 1, times exercised 1`. The
-two refusals left no trace, which is the point: enforcement happens before
-anything is submitted or paid for.
-
-Contract state is immutable and cumulative, so a second run on the same
-contract no longer starts from zero. **Start fresh** deploys a new contract —
-the only way to replay the sequence cleanly.
-
-### Keep the contract address
-
-The address is the only thing you need to keep. Everything a contract has
-recorded — grants issued, exercises, budget periods, which agents are still
-authorized — lives on-chain and can be read back by anyone holding it.
-
-The app keeps a local list of contracts you have deployed or joined, and
-remembers how far through the walkthrough you got on each one. That list is a
-convenience stored in your browser. It is **not** where the data lives. Clear
-your browser, switch machines, or use a different wallet, and you can paste
-the address straight back in to reconnect — or open it on the
-[explorer](https://preprod.midnightexplorer.com/) without any wallet at all.
-
-Two things worth being precise about:
-
-- **Anyone with the address can read the public counters.** That is by
-  design, and it is the part that stays private that matters: the amounts,
-  the limits, the agent identities and who transacted with whom are never
-  published. See *What each party sees*.
-- **Only the deploying wallet is the principal.** If you paste in a contract
-  someone else deployed, you can watch its public state, but registering
-  agents, setting limits, issuing grants and revoking will all be refused —
-  correctly. Deploy your own to drive the full walkthrough.
-
-### Running the tests
-
-```bash
-npm test -w mandate-contract   # 18 — contract behaviour, incl. adversarial cases
-npm test -w mandate-ui         #  7 — wallet connection, provider assembly
-cd policy && npm install && npm test   # 15 — policy-backup crypto
-```
-
-## Which address does Mandate use, and why?
-
-Midnight separates three things most chains combine, and a wallet shows all
-three. The app displays both addresses so this is never ambiguous.
-
-| | What it is | What Mandate does with it |
-|---|---|---|
-| **Unshielded address** | Holds **NIGHT**. This is what a faucet sends to. | Nothing directly. NIGHT is never spent on fees. |
-| **Shielded address** | Your **Zswap** identity (`CoinPublicKey` + `EncPublicKey`). | Supplied to the SDK because every contract transaction carries a Zswap component — but no shielded value ever moves. |
-| **DUST** | A third token type of its own (`{ tag: 'dust' }`), with its own address and balance. | **This is what actually pays the fees.** |
-
-**NIGHT is not the fee token — it is the asset that produces the fee token.**
-From `@midnight-ntwrk/ledger-v8`: `DustParameters(nightDustRatio,
-generationDecayRate, dustGracePeriodSeconds)` and `DustOutput { ...,
-backingNight }`. NIGHT generates DUST continuously up to a cap, DUST decays,
-and `feeToken()` returns a `DustTokenType`. Your NIGHT balance does not go
-down when you transact.
-
-**Why the shielded key is required even though nothing is shielded here.**
-`WalletProvider` demands `getCoinPublicKey()` and `getEncryptionPublicKey()`,
-and those are Zswap concepts — the connector only issues them from
-`getShieldedAddresses()`. `getUnshieldedAddress()` returns an address and no
-keys at all, so there is no unshielded substitute. Mandate supplies a Zswap
-identity and then never uses it: grep the contract for `send`, `receive`,
-`mint`, `coin`, `zswap` or `token` and you get nothing, and the deploy
-transaction recorded **0 created outputs and 0 spent outputs**.
-
-**Verifiable on our own deployment.** The deploy tx shows
-`Transaction Fee: 1 SPECK` (1 tDUST = 10^15 SPECK), zero shielded outputs
-either way, and one Dust Ledger Event. Fees came from DUST; nothing else
-moved.
-
-**A note on fee privacy.** `DustSpend` exposes only `vFee`, `oldNullifier`,
-`newCommitment` and `proof` — no owner and no address — so paying a fee does
-not publish which wallet paid it, and the explorer shows no sender on our
-transaction. We have not established whether long chains of successor DUST
-UTXOs are analytically linkable; that question is left open rather than
-claimed either way.
-
-## Test coverage
-
-40 automated tests across three packages, all passing:
-
-- **18** contract tests covering the adversarial cases, not just the happy
-  path — a path lifted from someone else's grant is rejected, a request
-  cannot be replayed, revocation is enforced at spend time rather than at
-  issue time, agent and actor identifiers are domain-separated, and the
-  budget is a summed cap rather than a fill count.
-- **15** policy-backup crypto tests — deterministic key derivation, pinned
-  domain tag, no plaintext leakage, fresh IV per encryption, and rejection
-  of wrong keys, tampered ciphertext, tampered auth tags and swapped IVs.
-- **7** UI tests covering wallet connection and provider assembly.
-
 ## The problem
 
 Delegating a task to an AI agent today means one of three bad options: give
@@ -398,10 +193,11 @@ or building a record of everything it's done.
 
 ## What this does
 
-Mandate gets the enforcement without the record, using the same mechanism
-[midnight-rxlimit](https://github.com/tomiin/midnight-rxlimit) already
-proved out for cross-pharmacy prescription limits: a Merkle-committed grant,
-a caller-bound proof of membership, and a nullifier for replay protection.
+Mandate gets the enforcement without the record. It combines three standard
+privacy building blocks on Midnight: a Merkle tree of grants, a
+zero-knowledge proof that the caller holds one of them, and a nullifier
+that stops the same request from being paid twice. (How each one works is
+explained in "The technology underneath" below.)
 
 - A **principal** (you) registers an agent and grants it authorization to
   act in a specific category (e.g. "software purchases"), with a per-period
@@ -430,44 +226,58 @@ a caller-bound proof of membership, and a nullifier for replay protection.
 | Counterparty | "Valid, unspent request, within budget" — plus whatever the public ledger shows anyone (cap, running total, amount). Not who is behind the agent. |
 | The chain | Opaque 32-byte values, a category, and a running total — including the agent's pseudonym on every call. |
 
-## Two deliberate differences from RxLimit
+## The technology underneath
 
-RxLimit's design is right for prescriptions and wrong for this, in two
-specific places — noted here rather than silently copied:
+- **Midnight** is a blockchain where an app can prove a statement is true
+  without publishing the data behind it. The network checks the proof, not
+  the data.
+- **Zero-knowledge proofs.** A proof is a small piece of math that says "I
+  followed these exact rules with my secret inputs." Anyone can check it;
+  it reveals nothing about the inputs. The proof is made on the caller's own
+  machine (the proof server) and checked by the network against the
+  contract's verifier keys. [docs/ZK-AUDIT.md](docs/ZK-AUDIT.md) shows the
+  deployed keys match this source code.
+- **Compact** is the language the rules are written in. Each `circuit`
+  becomes a proof system. Private inputs (the agent's secret key, its grant
+  and the Merkle path to it) are **witnesses**: they stay on the caller's
+  machine. Anything written to the public ledger must be marked
+  `disclose()`, so data can't leak by accident.
+- **Hashes as pseudonyms.** The agent's on-chain identity is a one-way hash
+  of its secret key. Every hash carries a label (`mandate:agent:v1`,
+  `mandate:order:v1`, …) so a value made for one purpose can't be reused
+  for another.
+- **Merkle tree of grants.** All grants are committed to one short root
+  (`authorized`, a `HistoricMerkleTree`). The agent proves "my grant is in
+  this tree" without showing which entry is its own. The leaf is bound to
+  the caller's secret key, so nobody can use someone else's grant.
+- **Nullifiers.** Each request produces a one-time tag recorded in
+  `spentRequests`. The same request can't be processed twice.
+- **Per-period budget.** A running total per category is checked against
+  the cap on every payment and resets with `advancePeriod`.
 
-1. **The grant is not single-use.** A prescription is filled once, ever. An
-   AI agent's budget authorization is meant to be drawn against repeatedly
-   until the period's cap is hit. So `authorized` membership is a durable
-   grant, checked on every call, not consumed. Replay protection instead
-   applies to the individual **request** — a per-call id gets nullified, so
-   the same specific purchase can't be double-processed, but the grant
-   itself survives to be used again.
-2. **Revocation is checked at spend time, not just issuance time.** RxLimit
-   is explicit that a revoked prescriber can't write new scripts, but scripts
-   already written stay valid — a real licence suspension. That's wrong for
-   a compromised or misbehaving agent: you need to be able to cut it off
-   immediately, mid-authorization. So `exercise()` re-checks the agent's
-   active/revoked status every single call, not just at grant time.
+### Two design choices
 
-Everything else — the leaf-binding fix, asserting `checkRoot` immediately
-rather than storing and branching on it, and domain-separating every hash —
-carries over from RxLimit unchanged, because those are proven, not
-project-specific.
+1. **A grant is reusable.** An agent's budget is meant to be drawn on
+   repeatedly until the period's cap is reached, so a grant is checked on
+   every call and never used up. Replay protection applies to each
+   **request** instead: its id is nullified, so the same purchase can't be
+   processed twice, while the grant stays valid for the next one.
+2. **Revocation takes effect immediately.** A compromised or misbehaving
+   agent has to be stopped right away, not just blocked from getting new
+   grants. So `exercise()` re-checks the agent's active/revoked status on
+   every call.
 
 ## Honest limits
 
-Named here rather than left to be found, same as RxLimit and the earlier
-health-access contract did.
+Named here rather than left for a reviewer to find.
 
 - **An agent's calls are linkable to each other — across categories and
   across periods.** `exercise()` checks the agent is registered and not
   revoked with a lookup in the public `agents` map, and that lookup
   discloses the agent's pseudonym (`agentId`) on every call. An observer
   can't learn who the agent is in the real world, but can group all of its
-  activity together. An earlier version of this README claimed spends were
-  unlinkable across periods; that was wrong, and is corrected here. The
-  per-period quota key is a second, narrower link on top of this, not the
-  only one.
+  activity together. The per-period quota key is a second, narrower link
+  on top of this, not the only one.
 - **The same agent key is linkable across deployments.** `agentId` and the
   quota key are derived from the key and a domain tag, but not from the
   contract address, so one agent used with two Mandate contracts produces
@@ -505,33 +315,16 @@ health-access contract did.
   budget; it doesn't verify the agent is a well-behaved AI, only that it's
   the one the principal actually authorized.
 - **This is authorization-only. It does not move real value.** See below.
-- Unaudited. It compiles (once verified) and the design is deliberate.
-  That's not a security review.
+- No third-party security audit yet. The [ZK audit](docs/ZK-AUDIT.md)
+  checks that the deployed contract runs this code; it is not a security review.
 
 ## Why this doesn't move real money (yet)
 
-The more impressive demo would have `exercise()` atomically move real token
-value in the same call as the budget check — the money and the proof as one
-unit. That's architecturally real: Compact's stdlib genuinely has
-circuit-callable functions (`sendUnshielded`, `mintUnshieldedToken`,
-`sendShielded`, `mintShieldedToken`) built on real ledger Kernel primitives,
-confirmed by reading the actual compiler source, not recalled from memory.
-Official example contracts already do this pattern.
-
-But there's a live, currently open node bug —
-[midnightntwrk/servicedesk#117](https://github.com/midnightntwrk/servicedesk/issues/117),
-filed 2026-07-28, still in review, SLA already breached — where *any*
-contract call carrying an unshielded-token effect gets rejected by the node
-with `1010 Custom error: 231 (FeeCalculation OutsideTimeToDismiss)`, even a
-single `receiveUnshielded` in a 7KB transaction. It was filed against
-release-candidate software a full major version ahead of what
-Preview/Preprod/Mainnet currently run, so it's unconfirmed whether it
-affects the stack this project actually builds on — but betting a judged,
-dated submission on an unverified assumption about someone else's unresolved
-bug is the wrong risk. So: proof-only for this submission. The atomic
-value-transfer version is the natural Wave 2-to-Wave-3 upgrade once this is
-actually tested against the real deployed stack (there's a half-built probe
-for exactly this in the `Privoice` repo).
+Mandate authorizes and records payments; it does not move tokens. Compact
+can move token value inside a circuit (`sendUnshielded`, `sendShielded` and
+related standard-library functions), so an atomic "proof plus payment" is
+possible in principle. It is left out on purpose until it has been tested
+end to end on the deployed network.
 
 **Wave 3 note.** The near-term path is a card rail, with Mandate as the
 permission layer: Mandate never holds funds. The agency's money stays at the
@@ -539,127 +332,19 @@ card-issuing bank; Mandate only creates a one-time card after the Midnight
 proof and approves the matching charge, and the AI agent never sees a card
 number. See [the path to real money](docs/BUSINESS.md#the-path-to-real-money).
 
-## Verifying the Cascade backups yourself
+## Encrypted backups on Lumera Cascade
 
-Keplr's History tab shows "No recent transaction history" for this account
-even though the transactions are on chain. That tab is a convenience view
-backed by Keplr's own indexing and it does not surface Lumera's custom
-action-module messages. Do not treat it as evidence either way — ask the
-chain.
-
-Run this from the repo root; it is read-only, needs no wallet and no keys:
-
-```
-node scripts/verify-onchain.mjs
-```
-
-It prints the account balance and every transaction the address has sent,
-with block height, timestamp, result code and message type, plus the two
-plain URLs it used so anything it says can be re-checked by hand in a
-browser.
-
-### What it showed at the time of writing
-
-Three Cascade action registrations, all `code: 0` (success), all
-`/lumera.action.v1.MsgRequestAction`:
-
-| When (UTC) | Block | Transaction | Source |
-|---|---|---|---|
-| 2026-09-17 20:43:14 | 6674184 | `7F689ADBB4F59895F5092B7BAA8D888C0F5CCFAD514F5139752CBCE550176011` | the browser UI |
-| 2026-09-14 04:38:42 | 6617738 | `D137B990925A32488014A1C4526D51AFB3918EA8EE6873C1A29EC08FECEFEC97` | `npm run upload-policy` |
-| 2026-09-14 04:29:37 | 6617641 | `9B9368458A3CF047CC94D3D8BBF0B753BA81CA3148AF1CC767E8299F7711C017` | `npm run upload-policy` |
-
-The first of those is Cascade action `88119` — the one the app reports in
-its "Backed up" box after a browser upload. Its fee was real: the account
-balance fell from 1,964,035 to 1,946,243 ulume across that transaction.
-
-The two earlier rows are the same capability driven from the command line
-before it was wired into the UI, which is why the CLI scripts in `policy/`
-still exist and still work.
-
-## Where Cascade fits (and where it doesn't)
-
-Not the transaction flow — that stays record-free, the same as RxLimit's.
-The legitimate gap: the principal's own policy (which agents, which
-categories, which caps) needs to survive losing a device. On-chain, Mandate
-only ever sees `agentId`/`grantLeaf`/category numbers — domain-separated
-hashes with no human meaning outside the principal's own head. Cascade
-(Lumera's decentralized permanent storage) backs up that mapping.
-
-**Built, and usable two ways — from the app itself, or from the command line:**
-- The policy document (agent labels, category meanings, caps) is encrypted
-  client-side — AES-256-GCM, key derived by signing a fixed domain string
-  (`"mandate:policy-key:v1"`) with the principal's own wallet via ADR-036
-  `signArbitrary` and hashing the (deterministic) signature bytes. No
-  separate secret to lose — anyone who can act as `principal` can
-  re-derive the key; nobody else can.
-- Uploaded to Cascade via the SDK's explicit 3-step flow (`prepareFile` ->
-  `registerAction` -> `sendFileToSupernodes`) with `isPublic: true`.
-  Privacy comes from our own encryption, not Cascade's storage-layer access
-  control — deliberate, since the installed SDK's own `downloadPrivate()`
-  documents itself as using "a simulated signature for `download_auth`"
-  rather than a real one yet.
-- **In the app**: the walkthrough's "Cascade backup" card encrypts the
-  agent name and cap you typed and uploads them, signing with Keplr on
-  lumera-testnet-2. It then keeps a local record of what was backed up and
-  when, so it is obvious the job is already done, and warns if the agent,
-  name or budget has changed since. **Verified live 2026-09-17** — Cascade
-  action `88119`, on-chain transaction
-  `7F689ADB…176011` in block `6674184`, `code: 0`, with a real fee paid.
-  See "Verifying the Cascade backups yourself" above.
-- **From the command line**: `npm run upload-policy` /
-  `npm run download-policy` in `policy/` prove the full round trip:
-  encrypt -> upload -> download -> decrypt -> same JSON back out.
-  **Verified live on lumera-testnet-2, 2026-09-14** (action `88069`) — the
-  recovered JSON matched byte-for-byte. The download half currently lives
-  only here, which is why these scripts remain.
-- **The round trip across both implementations is tested, not assumed.**
-  Action `88119` was uploaded from the browser (Web Crypto API, key derived
-  from a Keplr `signArbitrary` signature) and then recovered from the
-  command line with `npm run download-policy -- 88119` (Node `node:crypto`,
-  key derived from the mnemonic-based signer). It decrypted to exactly what
-  went in:
-
-  ```json
-  { "version": 1, "agentName": "Travel Booking Agent", "category": 1,
-    "categoryLabel": "travel", "capUnits": "500" }
-  ```
-
-  That is worth more than a format comparison: it shows the ADR-036 key
-  derivation is stable across two entirely separate signing
-  implementations. Keplr and the local CosmJS signer produce identical
-  signature bytes for the fixed domain string, so both land on the same
-  AES-256 key — the deterministic-signature property the scheme depends on,
-  holding in practice.
-- The two halves write the same payload shape — separate base64 `iv`,
-  `ciphertext` and `authTag` fields — and differ only in plumbing: Node's
-  `node:crypto` on the CLI, the Web Crypto API in the browser, because
-  Node's AES-GCM authentication-tag calls are not implemented by the
-  browser polyfill for `node:crypto`.
-- The on-chain commitments (`authorized`, the Merkle tree of grants) stay
-  the actual source of truth for what's enforceable. Cascade only backs up
-  the human-readable map to what those hashes mean — losing it doesn't
-  break the contract, it just means the principal can't explain what a
-  hash was for anymore.
-
-One real gap in the SDK, worth flagging rather than hiding: the npm-
-published `@lumera-protocol/sdk-js@0.3.0` doesn't export a way to build a
-signer from a plain Node.js mnemonic (`createProgrammaticSigner` exists in
-the SDK's own unpublished main branch, not in the release actually
-installed here) — `policy/src/wallets/programmatic.ts` is a local,
-verified-against-source reimplementation of that same approach. See
-BUILD-LOG.md for the full trail.
-
-Dolos is not used here. It solves a different problem (Cardano-side data
-observation for Midnight validators) with no bearing on this contract.
-Mentioned only to say it was considered and correctly left out, not
-forgotten.
+On chain, Mandate only sees hashes and category numbers. The human-readable map (which agent is which, what each
+category means, the caps) is encrypted on the owner's machine (AES-256-GCM) and stored on Lumera Cascade, so it
+survives losing a device. Losing it never breaks the contract; the on-chain commitments stay the source of truth.
+Live backups: Cascade actions 88119 (from the browser, Wave 2) and 90716 (Wave 3 app). Full design, round-trip
+tests and an on-chain check you can run yourself: [docs/CASCADE.md](docs/CASCADE.md).
 
 ## Circuits
 
 Sizes as reported by the compiler, confirmed 2026-09-14. `k` is the
 circuit-size parameter: a circuit has 2^k rows, and each +1 in k roughly
-doubles proving time and memory — same convention RxLimit's README uses.
+doubles proving time and memory.
 
 | Circuit | k | rows | Caller | Does |
 |---|---|---|---|---|
@@ -671,14 +356,12 @@ doubles proving time and memory — same convention RxLimit's README uses.
 | `advancePeriod` | 13 | 4,244 | principal | Rolls the period forward; every quota resets |
 | `isAgent` | 9 | 338 | anyone (read) | Whether an agent id is currently active |
 
-`exercise` is the expensive one, same order of magnitude as RxLimit's
-`dispense` (k=15, 23,475 rows) — expected, since it does the same class of
-work (Merkle membership + nullifier + a quota check).
+`exercise` is the expensive one, as expected: it does the Merkle membership
+proof, the nullifier check and the budget check in one circuit.
 
 ## Build
 
-Compact toolchain 0.36.1 (the ledger 9 toolchain Preprod requires since 9 Nov 2026;
-Waves 1–2 used 0.31.0, see BUILD-LOG.md):
+Compact toolchain 0.36.1 (the ledger 9 toolchain Preprod requires since 9 Nov 2026):
 
 ```
 cd contract
@@ -687,16 +370,37 @@ npm run compile      # compact compile +0.36.1 src/mandate.compact src/managed/m
 npm test             # vitest, in-memory simulator, no infrastructure needed
 ```
 
-**Compiled clean, first attempt — 7/7 circuits, 18/18 tests passing**
-(2026-09-14, logged in full in BUILD-LOG.md). Today: 21/21 tests on compact-runtime 0.21
-(the 3 Wave 3 order-binding tests added; recompiled with 0.36.1, contract source unchanged).
+7/7 circuits compile; 21/21 contract tests pass on compact-runtime 0.21,
+including the order-binding tests.
+
+## Test coverage
+
+77 automated tests, all passing. GitHub Actions runs the contract and agent suites on every push.
+
+- **21 contract tests** (`npm test -w contract`) covering the adversarial cases, not just the happy
+  path: a path lifted from someone else's grant is rejected, a request can't be replayed, an order can't be
+  paid twice, revocation is enforced at spend time, agent and actor identifiers are domain-separated, and the
+  budget is a summed cap rather than a fill count.
+- **41 agent tests** (`npm test -w agent`): budget rules and Approvals, no double payment, order references,
+  the privacy proxy, and the public demo's access rules and limits.
+- **15 backup-crypto tests** (`cd policy && npm install && npm test`): deterministic key derivation, pinned
+  domain tag, no plaintext leakage, fresh IV per encryption, and rejection of wrong keys, tampered ciphertext,
+  tampered auth tags and swapped IVs.
+
+## Earlier waves
+
+**Wave 2 (Sep–Oct 2026)** shipped the contract and a 7-step walkthrough run live on Preprod: hire an agent, set a
+$500 budget, pay $250, then two refusals (over budget by $1, and a fired agent) that never reached the chain.
+[Replay it without a wallet](https://tomiin.github.io/midnight-mandate/) ·
+[Wave 2 video](https://youtu.be/tt_2N3Ekv6U) · [Wave 2 deck](docs/deck/Mandate-Wave2-deck.pdf) ·
+[Full Wave 2 record, how to run it, and how addresses and DUST fees work](docs/WAVE2.md)
+
+![Wave 2 on Preprod: steps 5 and 7 refused, over budget and agent fired](docs/screenshots/02-refusals-dark.png)
 
 ## Credits
 
-Mechanism (Merkle-committed grants, caller-bound leaf proofs, domain-separated
-nullifiers, per-period quota keys) adapted directly from
-[tomiin/midnight-rxlimit](https://github.com/tomiin/midnight-rxlimit),
-which itself follows the Midnight contract examples' nullifier and
-Merkle-membership patterns.
+Built on standard Midnight privacy patterns (Merkle membership proofs,
+nullifiers and domain-separated hashes) as used in the Midnight example
+contracts.
 
 Licensed under Apache-2.0.

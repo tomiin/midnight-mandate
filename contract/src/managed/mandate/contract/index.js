@@ -220,14 +220,14 @@ export class Contract {
         if (!(typeof(contextOrig_0) === 'object' && contextOrig_0.callContext.currentQueryContext != undefined)) {
           __compactRuntime.typeError('isAgent',
                                      'argument 1 (as invoked from Typescript)',
-                                     'mandate.compact line 148 char 1',
+                                     'mandate.compact line 145 char 1',
                                      'CircuitContext',
                                      contextOrig_0)
         }
         if (!(id_0.buffer instanceof ArrayBuffer && id_0.BYTES_PER_ELEMENT === 1 && id_0.length === 32)) {
           __compactRuntime.typeError('isAgent',
                                      'argument 1 (argument 2 as invoked from Typescript)',
-                                     'mandate.compact line 148 char 1',
+                                     'mandate.compact line 145 char 1',
                                      'Bytes<32>',
                                      id_0)
         }
@@ -255,14 +255,14 @@ export class Contract {
         if (!(typeof(contextOrig_0) === 'object' && contextOrig_0.callContext.currentQueryContext != undefined)) {
           __compactRuntime.typeError('registerAgent',
                                      'argument 1 (as invoked from Typescript)',
-                                     'mandate.compact line 185 char 1',
+                                     'mandate.compact line 182 char 1',
                                      'CircuitContext',
                                      contextOrig_0)
         }
         if (!(agent_0.buffer instanceof ArrayBuffer && agent_0.BYTES_PER_ELEMENT === 1 && agent_0.length === 32)) {
           __compactRuntime.typeError('registerAgent',
                                      'argument 1 (argument 2 as invoked from Typescript)',
-                                     'mandate.compact line 185 char 1',
+                                     'mandate.compact line 182 char 1',
                                      'Bytes<32>',
                                      agent_0)
         }
@@ -292,14 +292,14 @@ export class Contract {
         if (!(typeof(contextOrig_0) === 'object' && contextOrig_0.callContext.currentQueryContext != undefined)) {
           __compactRuntime.typeError('revokeAgent',
                                      'argument 1 (as invoked from Typescript)',
-                                     'mandate.compact line 193 char 1',
+                                     'mandate.compact line 189 char 1',
                                      'CircuitContext',
                                      contextOrig_0)
         }
         if (!(agent_0.buffer instanceof ArrayBuffer && agent_0.BYTES_PER_ELEMENT === 1 && agent_0.length === 32)) {
           __compactRuntime.typeError('revokeAgent',
                                      'argument 1 (argument 2 as invoked from Typescript)',
-                                     'mandate.compact line 193 char 1',
+                                     'mandate.compact line 189 char 1',
                                      'Bytes<32>',
                                      agent_0)
         }
@@ -330,21 +330,21 @@ export class Contract {
         if (!(typeof(contextOrig_0) === 'object' && contextOrig_0.callContext.currentQueryContext != undefined)) {
           __compactRuntime.typeError('setCategoryLimit',
                                      'argument 1 (as invoked from Typescript)',
-                                     'mandate.compact line 200 char 1',
+                                     'mandate.compact line 196 char 1',
                                      'CircuitContext',
                                      contextOrig_0)
         }
         if (!(typeof(category_0) === 'bigint' && category_0 >= 0n && category_0 <= 65535n)) {
           __compactRuntime.typeError('setCategoryLimit',
                                      'argument 1 (argument 2 as invoked from Typescript)',
-                                     'mandate.compact line 200 char 1',
+                                     'mandate.compact line 196 char 1',
                                      'Uint<0..65536>',
                                      category_0)
         }
         if (!(typeof(maxSpend_0) === 'bigint' && maxSpend_0 >= 0n && maxSpend_0 <= 18446744073709551615n)) {
           __compactRuntime.typeError('setCategoryLimit',
                                      'argument 2 (argument 3 as invoked from Typescript)',
-                                     'mandate.compact line 200 char 1',
+                                     'mandate.compact line 196 char 1',
                                      'Uint<0..18446744073709551616>',
                                      maxSpend_0)
         }
@@ -374,7 +374,7 @@ export class Contract {
         if (!(typeof(contextOrig_0) === 'object' && contextOrig_0.callContext.currentQueryContext != undefined)) {
           __compactRuntime.typeError('advancePeriod',
                                      'argument 1 (as invoked from Typescript)',
-                                     'mandate.compact line 207 char 1',
+                                     'mandate.compact line 203 char 1',
                                      'CircuitContext',
                                      contextOrig_0)
         }
@@ -400,21 +400,21 @@ export class Contract {
         if (!(typeof(contextOrig_0) === 'object' && contextOrig_0.callContext.currentQueryContext != undefined)) {
           __compactRuntime.typeError('issueAuthorization',
                                      'argument 1 (as invoked from Typescript)',
-                                     'mandate.compact line 217 char 1',
+                                     'mandate.compact line 213 char 1',
                                      'CircuitContext',
                                      contextOrig_0)
         }
         if (!(agent_0.buffer instanceof ArrayBuffer && agent_0.BYTES_PER_ELEMENT === 1 && agent_0.length === 32)) {
           __compactRuntime.typeError('issueAuthorization',
                                      'argument 1 (argument 2 as invoked from Typescript)',
-                                     'mandate.compact line 217 char 1',
+                                     'mandate.compact line 213 char 1',
                                      'Bytes<32>',
                                      agent_0)
         }
         if (!(typeof(category_0) === 'bigint' && category_0 >= 0n && category_0 <= 65535n)) {
           __compactRuntime.typeError('issueAuthorization',
                                      'argument 2 (argument 3 as invoked from Typescript)',
-                                     'mandate.compact line 217 char 1',
+                                     'mandate.compact line 213 char 1',
                                      'Uint<0..65536>',
                                      category_0)
         }
@@ -447,28 +447,28 @@ export class Contract {
         if (!(typeof(contextOrig_0) === 'object' && contextOrig_0.callContext.currentQueryContext != undefined)) {
           __compactRuntime.typeError('exercise',
                                      'argument 1 (as invoked from Typescript)',
-                                     'mandate.compact line 238 char 1',
+                                     'mandate.compact line 234 char 1',
                                      'CircuitContext',
                                      contextOrig_0)
         }
         if (!(typeof(category_0) === 'bigint' && category_0 >= 0n && category_0 <= 65535n)) {
           __compactRuntime.typeError('exercise',
                                      'argument 1 (argument 2 as invoked from Typescript)',
-                                     'mandate.compact line 238 char 1',
+                                     'mandate.compact line 234 char 1',
                                      'Uint<0..65536>',
                                      category_0)
         }
         if (!(typeof(amount_0) === 'bigint' && amount_0 >= 0n && amount_0 <= 18446744073709551615n)) {
           __compactRuntime.typeError('exercise',
                                      'argument 2 (argument 3 as invoked from Typescript)',
-                                     'mandate.compact line 238 char 1',
+                                     'mandate.compact line 234 char 1',
                                      'Uint<0..18446744073709551616>',
                                      amount_0)
         }
         if (!(orderRef_0.buffer instanceof ArrayBuffer && orderRef_0.BYTES_PER_ELEMENT === 1 && orderRef_0.length === 32)) {
           __compactRuntime.typeError('exercise',
                                      'argument 3 (argument 4 as invoked from Typescript)',
-                                     'mandate.compact line 238 char 1',
+                                     'mandate.compact line 234 char 1',
                                      'Bytes<32>',
                                      orderRef_0)
         }
@@ -760,7 +760,7 @@ export class Contract {
     if (!(result_0.buffer instanceof ArrayBuffer && result_0.BYTES_PER_ELEMENT === 1 && result_0.length === 32)) {
       __compactRuntime.typeError('localSecretKey',
                                  'return value',
-                                 'mandate.compact line 86 char 1',
+                                 'mandate.compact line 84 char 1',
                                  'Bytes<32>',
                                  result_0)
     }
@@ -777,7 +777,7 @@ export class Contract {
     if (!(result_0.buffer instanceof ArrayBuffer && result_0.BYTES_PER_ELEMENT === 1 && result_0.length === 32)) {
       __compactRuntime.typeError('requestId',
                                  'return value',
-                                 'mandate.compact line 91 char 1',
+                                 'mandate.compact line 88 char 1',
                                  'Bytes<32>',
                                  result_0)
     }
@@ -795,7 +795,7 @@ export class Contract {
     if (!(typeof(result_0) === 'object' && result_0.leaf.buffer instanceof ArrayBuffer && result_0.leaf.BYTES_PER_ELEMENT === 1 && result_0.leaf.length === 32 && Array.isArray(result_0.path) && result_0.path.length === 10 && result_0.path.every((t) => typeof(t) === 'object' && typeof(t.sibling) === 'object' && typeof(t.sibling.field) === 'bigint' && t.sibling.field >= 0 && t.sibling.field <= __compactRuntime.MAX_FIELD && typeof(t.goes_left) === 'boolean'))) {
       __compactRuntime.typeError('grantPath',
                                  'return value',
-                                 'mandate.compact line 94 char 1',
+                                 'mandate.compact line 91 char 1',
                                  'struct MerkleTreePath<leaf: Bytes<32>, path: Vector<10, struct MerkleTreePathEntry<sibling: struct MerkleTreeDigest<field: Field>, goes_left: Boolean>>>',
                                  result_0)
     }
@@ -821,7 +821,7 @@ export class Contract {
                                    agent_0,
                                    __compactRuntime.convertBigintToBytes(32,
                                                                          category_0,
-                                                                         'mandate.compact line 122 char 5')]);
+                                                                         'mandate.compact line 119 char 5')]);
   }
   _requestNullifier_0(sk_0, rid_0) {
     return this._persistentHash_1([new Uint8Array([109, 97, 110, 100, 97, 116, 101, 58, 114, 101, 113, 117, 101, 115, 116, 58, 118, 49, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
@@ -833,10 +833,10 @@ export class Contract {
                                    sk_0,
                                    __compactRuntime.convertBigintToBytes(32,
                                                                          category_0,
-                                                                         'mandate.compact line 139 char 5'),
+                                                                         'mandate.compact line 136 char 5'),
                                    __compactRuntime.convertBigintToBytes(32,
                                                                          p_0,
-                                                                         'mandate.compact line 140 char 5')]);
+                                                                         'mandate.compact line 137 char 5')]);
   }
   async _isAgent_0(context, partialProofData, id_0) {
     return _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
@@ -1040,7 +1040,7 @@ export class Contract {
     await this._assertPrincipal_0(context, partialProofData);
     const tmp_0 = ((t1) => {
                     if (t1 > 18446744073709551615n) {
-                      throw new __compactRuntime.CompactError('mandate.compact line 209 char 12: cast from Field or Uint value to smaller Uint value failed: ' + t1 + ' is greater than 18446744073709551615');
+                      throw new __compactRuntime.CompactError('mandate.compact line 205 char 12: cast from Field or Uint value to smaller Uint value failed: ' + t1 + ' is greater than 18446744073709551615');
                     }
                     return t1;
                   })(_descriptor_4.fromValue(__compactRuntime.queryLedgerState(context,
@@ -1230,7 +1230,7 @@ export class Contract {
     const used_0 = await this._spentFor_0(context, partialProofData, key_0);
     const total_0 = ((t1) => {
                       if (t1 > 18446744073709551615n) {
-                        throw new __compactRuntime.CompactError('mandate.compact line 273 char 17: cast from Field or Uint value to smaller Uint value failed: ' + t1 + ' is greater than 18446744073709551615');
+                        throw new __compactRuntime.CompactError('mandate.compact line 269 char 17: cast from Field or Uint value to smaller Uint value failed: ' + t1 + ' is greater than 18446744073709551615');
                       }
                       return t1;
                     })(used_0 + amount_0);
@@ -1412,7 +1412,7 @@ export function ledger(stateOrChargedState) {
         if (!(key_0.buffer instanceof ArrayBuffer && key_0.BYTES_PER_ELEMENT === 1 && key_0.length === 32)) {
           __compactRuntime.typeError('member',
                                      'argument 1',
-                                     'mandate.compact line 54 char 1',
+                                     'mandate.compact line 52 char 1',
                                      'Bytes<32>',
                                      key_0)
         }
@@ -1441,7 +1441,7 @@ export function ledger(stateOrChargedState) {
         if (!(key_0.buffer instanceof ArrayBuffer && key_0.BYTES_PER_ELEMENT === 1 && key_0.length === 32)) {
           __compactRuntime.typeError('lookup',
                                      'argument 1',
-                                     'mandate.compact line 54 char 1',
+                                     'mandate.compact line 52 char 1',
                                      'Bytes<32>',
                                      key_0)
         }
@@ -1509,7 +1509,7 @@ export function ledger(stateOrChargedState) {
         if (!(typeof(rt_0) === 'object' && typeof(rt_0.field) === 'bigint' && rt_0.field >= 0 && rt_0.field <= __compactRuntime.MAX_FIELD)) {
           __compactRuntime.typeError('checkRoot',
                                      'argument 1',
-                                     'mandate.compact line 59 char 1',
+                                     'mandate.compact line 57 char 1',
                                      'struct MerkleTreeDigest<field: Field>',
                                      rt_0)
         }
@@ -1559,14 +1559,14 @@ export function ledger(stateOrChargedState) {
         if (!(typeof(index_0) === 'bigint' && index_0 >= 0 && index_0 <= __compactRuntime.MAX_FIELD)) {
           __compactRuntime.typeError('path_for_leaf',
                                      'argument 1',
-                                     'mandate.compact line 59 char 1',
+                                     'mandate.compact line 57 char 1',
                                      'Field',
                                      index_0)
         }
         if (!(leaf_0.buffer instanceof ArrayBuffer && leaf_0.BYTES_PER_ELEMENT === 1 && leaf_0.length === 32)) {
           __compactRuntime.typeError('path_for_leaf',
                                      'argument 2',
-                                     'mandate.compact line 59 char 1',
+                                     'mandate.compact line 57 char 1',
                                      'Bytes<32>',
                                      leaf_0)
         }
@@ -1581,7 +1581,7 @@ export function ledger(stateOrChargedState) {
         if (!(leaf_0.buffer instanceof ArrayBuffer && leaf_0.BYTES_PER_ELEMENT === 1 && leaf_0.length === 32)) {
           __compactRuntime.typeError('find_path_for_leaf',
                                      'argument 1',
-                                     'mandate.compact line 59 char 1',
+                                     'mandate.compact line 57 char 1',
                                      'Bytes<32>',
                                      leaf_0)
         }
@@ -1645,7 +1645,7 @@ export function ledger(stateOrChargedState) {
         if (!(key_0.buffer instanceof ArrayBuffer && key_0.BYTES_PER_ELEMENT === 1 && key_0.length === 32)) {
           __compactRuntime.typeError('member',
                                      'argument 1',
-                                     'mandate.compact line 64 char 1',
+                                     'mandate.compact line 62 char 1',
                                      'Bytes<32>',
                                      key_0)
         }
@@ -1674,7 +1674,7 @@ export function ledger(stateOrChargedState) {
         if (!(key_0.buffer instanceof ArrayBuffer && key_0.BYTES_PER_ELEMENT === 1 && key_0.length === 32)) {
           __compactRuntime.typeError('lookup',
                                      'argument 1',
-                                     'mandate.compact line 64 char 1',
+                                     'mandate.compact line 62 char 1',
                                      'Bytes<32>',
                                      key_0)
         }
@@ -1768,7 +1768,7 @@ export function ledger(stateOrChargedState) {
         if (!(key_0.buffer instanceof ArrayBuffer && key_0.BYTES_PER_ELEMENT === 1 && key_0.length === 32)) {
           __compactRuntime.typeError('member',
                                      'argument 1',
-                                     'mandate.compact line 70 char 1',
+                                     'mandate.compact line 68 char 1',
                                      'Bytes<32>',
                                      key_0)
         }
@@ -1797,7 +1797,7 @@ export function ledger(stateOrChargedState) {
         if (!(key_0.buffer instanceof ArrayBuffer && key_0.BYTES_PER_ELEMENT === 1 && key_0.length === 32)) {
           __compactRuntime.typeError('lookup',
                                      'argument 1',
-                                     'mandate.compact line 70 char 1',
+                                     'mandate.compact line 68 char 1',
                                      'Bytes<32>',
                                      key_0)
         }
@@ -1877,7 +1877,7 @@ export function ledger(stateOrChargedState) {
         if (!(typeof(key_0) === 'bigint' && key_0 >= 0n && key_0 <= 65535n)) {
           __compactRuntime.typeError('member',
                                      'argument 1',
-                                     'mandate.compact line 73 char 1',
+                                     'mandate.compact line 71 char 1',
                                      'Uint<0..65536>',
                                      key_0)
         }
@@ -1906,7 +1906,7 @@ export function ledger(stateOrChargedState) {
         if (!(typeof(key_0) === 'bigint' && key_0 >= 0n && key_0 <= 65535n)) {
           __compactRuntime.typeError('lookup',
                                      'argument 1',
-                                     'mandate.compact line 73 char 1',
+                                     'mandate.compact line 71 char 1',
                                      'Uint<0..65536>',
                                      key_0)
         }
@@ -2014,7 +2014,7 @@ export function ledger(stateOrChargedState) {
         if (!(key_0.buffer instanceof ArrayBuffer && key_0.BYTES_PER_ELEMENT === 1 && key_0.length === 32)) {
           __compactRuntime.typeError('member',
                                      'argument 1',
-                                     'mandate.compact line 81 char 1',
+                                     'mandate.compact line 79 char 1',
                                      'Bytes<32>',
                                      key_0)
         }
@@ -2043,7 +2043,7 @@ export function ledger(stateOrChargedState) {
         if (!(key_0.buffer instanceof ArrayBuffer && key_0.BYTES_PER_ELEMENT === 1 && key_0.length === 32)) {
           __compactRuntime.typeError('lookup',
                                      'argument 1',
-                                     'mandate.compact line 81 char 1',
+                                     'mandate.compact line 79 char 1',
                                      'Bytes<32>',
                                      key_0)
         }
@@ -2093,7 +2093,7 @@ export const pureCircuits = {
     if (!(sk_0.buffer instanceof ArrayBuffer && sk_0.BYTES_PER_ELEMENT === 1 && sk_0.length === 32)) {
       __compactRuntime.typeError('agentId',
                                  'argument 1',
-                                 'mandate.compact line 100 char 1',
+                                 'mandate.compact line 97 char 1',
                                  'Bytes<32>',
                                  sk_0)
     }
@@ -2107,7 +2107,7 @@ export const pureCircuits = {
     if (!(sk_0.buffer instanceof ArrayBuffer && sk_0.BYTES_PER_ELEMENT === 1 && sk_0.length === 32)) {
       __compactRuntime.typeError('actorId',
                                  'argument 1',
-                                 'mandate.compact line 107 char 1',
+                                 'mandate.compact line 104 char 1',
                                  'Bytes<32>',
                                  sk_0)
     }
@@ -2122,14 +2122,14 @@ export const pureCircuits = {
     if (!(agent_0.buffer instanceof ArrayBuffer && agent_0.BYTES_PER_ELEMENT === 1 && agent_0.length === 32)) {
       __compactRuntime.typeError('grantLeaf',
                                  'argument 1',
-                                 'mandate.compact line 118 char 1',
+                                 'mandate.compact line 115 char 1',
                                  'Bytes<32>',
                                  agent_0)
     }
     if (!(typeof(category_0) === 'bigint' && category_0 >= 0n && category_0 <= 65535n)) {
       __compactRuntime.typeError('grantLeaf',
                                  'argument 2',
-                                 'mandate.compact line 118 char 1',
+                                 'mandate.compact line 115 char 1',
                                  'Uint<0..65536>',
                                  category_0)
     }
