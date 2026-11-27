@@ -18,7 +18,9 @@ proof on every payment.
 ### Try it now (no install, no sign-up)
 
 - **Live demo:** [mandate-demo.tailcab20c.ts.net](https://mandate-demo.tailcab20c.ts.net/). Click **Try the demo**.
-  Midnight Preprod, test money, simulated suppliers, reset every night.
+  Midnight Preprod, test money, simulated suppliers, reset every night. 17 simulated destinations:
+  Lisbon, Barcelona, Paris, London, Madrid, Miami, New York, Nassau, Cancún, São Paulo, Buenos Aires,
+  Johannesburg, Nairobi, Mumbai, Delhi, Brisbane and Sydney.
 - **Check a real payment on the ledger:** [Verify order NA-N32AZGI ($236)](https://mandate-demo.tailcab20c.ts.net/verify?c=cca849283f400c5d5f4513a787eac663965fa2901377bcd2664a22ac2d3fecaf&m=CheapAir%20%28simulated%29&o=NA-N32AZGI&a=236)
 - **Proof it's really zero-knowledge:** [ZK audit](docs/ZK-AUDIT.md). The deployed contract's 7 verifier keys
   match the keys compiled from this source code.
@@ -61,7 +63,7 @@ the client's real names.*
 
 - **Order-bound payments (contract upgrade).** `exercise(category, amount, orderRef)` now records `orderRef → amount` in a new `paidOrders` ledger map and refuses a second payment for the same order. The merchant computes `orderRef = sha256("mandate:order:v1|merchant|orderId")` itself and checks its own order on the public ledger.
 - **Mandate Travel Lite, a travel back office** (simulated providers, clearly labelled): owner sign-in, clients and travellers, trips with the budget the client approved, over-budget bookings sent to **Approvals**, and invoices with who booked what and when.
-- **A built-in AI assistant** (Claude): it searches nine simulated providers, books inside a trip and pays with a Mandate proof, only after a human "yes". Testers get a daily message allowance, or use their own Claude key (kept in the browser tab, never stored).
+- **A built-in AI assistant** (Claude): it searches nine simulated providers across 17 destinations, books inside a trip and pays with a Mandate proof, only after a human "yes". Testers get a daily message allowance, or use their own Claude key (kept in the browser tab, never stored).
 - **Any AI can use it.** An MCP server for Claude Desktop (`npm run mcp`) and a REST API with an OpenAPI spec (`/api/v1/openapi.json`). On the live demo, **Connect your own agent** issues a demo key for ChatGPT, Gemini, LangChain or any HTTP client.
 - **Privacy proxy.** Client, traveller and staff names become placeholders before anything reaches the AI provider, and are swapped back on the agency's machine. **AI view** shows exactly what the AI received.
 - **Public verification, no wallet.** Every invoice line has a **Verify** link that recomputes the order reference in the browser and reads the Midnight ledger. No names are shown or stored on chain.
