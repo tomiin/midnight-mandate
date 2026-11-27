@@ -19,7 +19,7 @@ replays the real Preprod run, refusals included. ·
 | | |
 |---|---|
 | **Contract** | `5c7f2cc3e8d8bdc554ae3b3e5d65522705341e578c362da2261ab1c70f969757` |
-| **Explorer** | [View contract](https://preprod.midnightexplorer.com/contracts/0x5c7f2cc3e8d8bdc554ae3b3e5d65522705341e578c362da2261ab1c70f969757) |
+| **Explorer** | [View on Subscan](https://midnight-preprod.subscan.io/contract/0x5c7f2cc3e8d8bdc554ae3b3e5d65522705341e578c362da2261ab1c70f969757) |
 | **Deployed** | Sep 14, 2026, from the web UI in this repo |
 | **Full run** | Sep 17, 2026: all 7 walkthrough steps behaved as designed (table below) |
 | **Public ledger after the run** | 1 grant issued · 1 time exercised · period 1 · 0 active agents (1 revoked) |
@@ -145,7 +145,7 @@ remembers how far through the walkthrough you got on each one. That list is a
 convenience stored in your browser. It is **not** where the data lives. Clear
 your browser, switch machines, or use a different wallet, and you can paste
 the address straight back in to reconnect — or open it on the
-[explorer](https://preprod.midnightexplorer.com/) without any wallet at all.
+[explorer](https://midnight-preprod.subscan.io/) without any wallet at all.
 
 Two things worth being precise about:
 

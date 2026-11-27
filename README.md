@@ -35,8 +35,8 @@ proof on every payment.
 | | |
 |---|---|
 | **Wave 3 contract** | `cca849283f400c5d5f4513a787eac663965fa2901377bcd2664a22ac2d3fecaf` |
-| **Explorer** | [View on Preprod explorer](https://preprod.midnightexplorer.com/contracts/0xcca849283f400c5d5f4513a787eac663965fa2901377bcd2664a22ac2d3fecaf) |
-| **First payment** | Order `NA-N32AZGI`, $236 flight, paid with a Mandate proof in block 3,481,901 (Nov 18, 2026) |
+| **Explorer** | [View on Subscan](https://midnight-preprod.subscan.io/contract/0xcca849283f400c5d5f4513a787eac663965fa2901377bcd2664a22ac2d3fecaf) (deployment and every contract call) |
+| **First payment** | Order `NA-N32AZGI`, $236 flight, paid with a Mandate proof in [block 3,481,901](https://midnight-preprod.subscan.io/extrinsic/3481901-3) (Nov 18, 2026) |
 | **Order reference** | `ec6b9619ec6231fc648806606eebe70d20fbd6bc6539ce57d8cce25c305b9ab5` = sha256(`mandate:order:v1\|CheapAir (simulated)\|NA-N32AZGI`); the ledger's `paidOrders` maps it to 236 |
 | **Setup on chain** | Travel limit $5,000 · agent registered and authorized |
 | **Stack** | Compact 0.36.1 · Midnight.js 5.0.1 · Wallet SDK 2.0.1 · proof server 9.0.2 · Blockfrost Preprod indexer and RPC |

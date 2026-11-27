@@ -4,7 +4,7 @@ An AI agent searches travel providers, books, and pays with a zero-knowledge Man
 
 **Already live, nothing to run:** the Wave 3 contract is deployed on Preprod at
 `cca849283f400c5d5f4513a787eac663965fa2901377bcd2664a22ac2d3fecaf`
-([explorer](https://preprod.midnightexplorer.com/contracts/0xcca849283f400c5d5f4513a787eac663965fa2901377bcd2664a22ac2d3fecaf)),
+([Subscan](https://midnight-preprod.subscan.io/contract/0xcca849283f400c5d5f4513a787eac663965fa2901377bcd2664a22ac2d3fecaf)),
 with a first payment (order `NA-N32AZGI`, $236, proof in block 3481901). The steps below run your own copy.
 
 ## What you need
