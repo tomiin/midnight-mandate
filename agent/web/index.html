@@ -230,7 +230,7 @@ code{font:12px ui-monospace,Menlo,monospace}
   <h1>Supplier view</h1><p class="sub">What the airline or hotel sees. It checks the payment against the public ledger before confirming.</p>
   <div class="chips" id="otabs"></div>
   <div class="grid g2"><div id="mview"><div class="empty">No orders yet.</div></div>
-    <div class="card"><h3>What the supplier learns</h3><ul class="list"><li>The agent is authorized by a registered principal</li><li>The payment fits that principal's travel budget</li><li>This exact order was paid this exact amount</li><li>The order can't be paid twice</li></ul><h3 style="margin-top:14px">What it never learns</h3><ul class="list"><li>Which agency or client is behind the agent</li><li>Who on the team asked for it</li><li>What else the agent has bought</li></ul></div></div>
+    <div class="card"><h3>What anyone can check on the ledger</h3><ul class="list"><li>The agent is authorized by a registered principal</li><li>The payment fits that principal's travel budget</li><li>This exact order was paid this exact amount</li><li>The order can't be paid twice</li></ul><h3 style="margin-top:14px">What the ledger never shows</h3><ul class="list"><li>Which agency or client is behind the agent</li><li>Who on the team asked for it</li><li>Any client, traveller or staff name</li></ul><div class="small" style="margin-top:8px">The supplier still receives the passenger details it needs to ticket, sent from the agency's records, never through the AI.</div></div></div>
 </section>
 <section class="view" id="v-verify">
   <h1>Public ledger</h1><p class="sub">The public record of this Mandate contract, read straight from the Midnight ledger. Anyone can check it without a wallet.</p>
@@ -428,10 +428,10 @@ $('#b-limit').onclick=()=>act('/limit',{amount:$('#i-limit').value});$('#b-refre
 $('#q').addEventListener('input',()=>{if(location.hash!=='#clients')location.hash='#clients';renderClients()});
 $('#b-logout').onclick=async e=>{e.preventDefault();await fetch('/api/auth/logout',{method:'POST'});location.href='/login'};
 // ---------- hosted demo: banner + connect your own agent ----------
-function demoBar(u){if($('#demobar'))return;
+function demoBar(u,dest){if($('#demobar'))return;
   document.body.insertAdjacentHTML('beforeend',`<div id="demobar" style="position:fixed;left:12px;bottom:12px;z-index:60;max-width:380px;padding:12px 14px;border-radius:12px;background:#0F2E33;color:#fff;font:13px/1.45 system-ui;box-shadow:0 6px 24px rgba(0,0,0,.18)">
   <b>Live demo · Midnight Preprod</b> <button id="demo-x" aria-label="Hide" style="float:right;background:none;border:0;color:#fff;cursor:pointer;font-size:15px">×</button><br>
-  Test money and simulated suppliers. Shared with other visitors and reset every night. Please don't enter real personal data.${u.role==='guest'?` You're signed in as ${esc(u.name)} for 4 hours.`:''}
+  Test money and simulated suppliers. Shared with other visitors and reset every night. Please don't enter real personal data.${dest&&dest.length?` Simulated destinations (${dest.length}): ${esc(dest.map(d=>d.replace(/ \(.*\)/,'')).join(', '))}.`:''}${u.role==='guest'?` You're signed in as ${esc(u.name)} for 4 hours.`:''}
   <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="demo-agent" style="padding:4px 10px;font-size:12px">Connect your own agent</button>${u.role==='owner'?'<button class="btn" id="demo-reset" style="padding:4px 10px;font-size:12px">Reset demo now</button>':''}</div></div>
   <dialog id="demo-dlg" style="max-width:520px;border:0;border-radius:14px;padding:20px;font:14px/1.5 system-ui"></dialog>`);
   $('#demo-x').onclick=()=>$('#demobar').remove();
@@ -446,7 +446,7 @@ function demoBar(u){if($('#demobar'))return;
       <div class="row" style="gap:8px"><button class="btn pri" id="demo-copy">Copy key</button><button class="btn" id="demo-close">Close</button></div>`;
       d.showModal();$('#demo-copy').onclick=()=>navigator.clipboard?.writeText(k.key).then(()=>$('#demo-copy').textContent='Copied');$('#demo-close').onclick=()=>d.close()}
     catch(e){alert(e.message)}}}
-async function loadMe(){const rr=await fetch('/api/auth/state');if(!rr.ok){document.body.innerHTML='<div style="padding:48px;font:16px system-ui;color:#0F2E33"><b>Mandate Travel was updated.</b><br>Quit Claude Desktop (Cmd+Q) and reopen it to load the new server, then reload this page.</div>';return}const s=await rr.json();if(!s.user){location.href='/login';return}st.me=s.user;st.team=s.team;if(s.demo)demoBar(s.user);
+async function loadMe(){const rr=await fetch('/api/auth/state');if(!rr.ok){document.body.innerHTML='<div style="padding:48px;font:16px system-ui;color:#0F2E33"><b>Mandate Travel was updated.</b><br>Quit Claude Desktop (Cmd+Q) and reopen it to load the new server, then reload this page.</div>';return}const s=await rr.json();if(!s.user){location.href='/login';return}st.me=s.user;st.team=s.team;if(s.demo)demoBar(s.user,s.destinations);
   $('#me-name').textContent=s.user.name;$('#me-av').textContent=s.user.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();renderAll()}
 // ---------- assistant ----------
 const newId=()=>'c'+Date.now()+Math.random().toString(36).slice(2,6);

@@ -37,7 +37,7 @@ const label = (p: Provider) => p.simulated ? `${p.name} (simulated)` : p.name;
 const ROUTES: Record<string, { city: string; base: number; hotel: number }> = {
   LIS: { city: 'Lisbon', base: 290, hotel: 160 }, BCN: { city: 'Barcelona', base: 310, hotel: 190 }, CDG: { city: 'Paris', base: 340, hotel: 240 },
   LHR: { city: 'London', base: 360, hotel: 250 }, NAS: { city: 'Nassau', base: 210, hotel: 280 }, MIA: { city: 'Miami', base: 160, hotel: 220 },
-  JFK: { city: 'New York', base: 180, hotel: 300 }, CUN: { city: 'Cancún', base: 230, hotel: 200 },
+  JFK: { city: 'New York', base: 180, hotel: 300 }, CUN: { city: 'Cancún', base: 230, hotel: 200 }, BNE: { city: 'Brisbane', base: 820, hotel: 190 },
 };
 const CITY_TO_CODE = Object.fromEntries(Object.entries(ROUTES).map(([k, v]) => [v.city.toLowerCase(), k]));
 export const destinations = () => Object.entries(ROUTES).map(([code, r]) => `${r.city} (${code})`);

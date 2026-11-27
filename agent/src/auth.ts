@@ -7,7 +7,7 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync, renameSync } from '
 import { randomBytes, scryptSync, timingSafeEqual } from 'crypto';
 import { dirname, resolve } from 'path';
 import { fileURLToPath } from 'url';
-import { emit } from './merchants.js';
+import { emit, destinations } from './merchants.js';
 import { readAudit } from './audit.js';
 import { DEMO, LIMITS, clientIp, counters, fromThisMachine } from './demo.js';
 
@@ -53,7 +53,7 @@ async function bodyOf(req: IncomingMessage) { let r = ''; for await (const c of 
 export async function authRoutes(req: IncomingMessage, res: ServerResponse, loginPage: () => string): Promise<boolean> {
   const url = (req.url ?? '').split('?')[0]; const m = req.method ?? 'GET'; const ip = ipOf(req);
   if (url === '/login') { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); res.end(loginPage()); return true; }
-  if (url === '/api/auth/state') { const u = userOf(req); json(res, 200, { setupNeeded: users.length === 0 && !DEMO, demo: DEMO, user: u ? pub(u) : null, team: u ? [{ name: u.name, role: u.role }] : [] }); return true; }
+  if (url === '/api/auth/state') { const u = userOf(req); json(res, 200, { setupNeeded: users.length === 0 && !DEMO, demo: DEMO, destinations: DEMO ? destinations() : undefined, user: u ? pub(u) : null, team: u ? [{ name: u.name, role: u.role }] : [] }); return true; }
   // Demo only: "Try the demo" makes a guest session with no password.
   if (url === '/api/auth/guest' && m === 'POST') {
     if (!DEMO) return json(res, 404, { error: 'Not found' }), true;

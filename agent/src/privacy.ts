@@ -14,7 +14,7 @@ const hashTok = (s: string) => createHash('sha256').update(s.toLowerCase()).dige
 const escRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // Words that look like names but are travel vocabulary: destinations, hotels, airlines, providers, dates.
-const NOT_NAMES = new Set(('lisbon porto madrid paris london rome barcelona nassau exuma miami new york jfk lis cancún cancun bcn cdg lhr nas cun bahamas portugal spain france england mexico usa us uk europe ' +
+const NOT_NAMES = new Set(('lisbon porto madrid paris london rome barcelona nassau exuma miami new york jfk lis cancún cancun brisbane bne australia bcn cdg lhr nas cun bahamas portugal spain france england mexico usa us uk europe ' +
   'hotel hotels inn suites grand meridian palácio palacio azul casa lumen riverside avenida harbour harbor the ' +
   'cheapair skylark coastal expedia priceline trip.com booking.com hotels.com staywell tap iberia united lufthansa delta air france ' +
   'jan january feb february mar march apr april may jun june jul july aug august sep sept september oct october nov november dec december ' +

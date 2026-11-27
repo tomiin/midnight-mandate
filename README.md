@@ -63,7 +63,7 @@ the client's real names.*
 - **Mandate Travel Lite, a travel back office** (simulated providers, clearly labelled): owner sign-in, clients and travellers, trips with the budget the client approved, over-budget bookings sent to **Approvals**, and invoices with who booked what and when.
 - **A built-in AI assistant** (Claude): it searches nine simulated providers, books inside a trip and pays with a Mandate proof, only after a human "yes". Testers get a daily message allowance, or use their own Claude key (kept in the browser tab, never stored).
 - **Any AI can use it.** An MCP server for Claude Desktop (`npm run mcp`) and a REST API with an OpenAPI spec (`/api/v1/openapi.json`). On the live demo, **Connect your own agent** issues a demo key for ChatGPT, Gemini, LangChain or any HTTP client.
-- **Privacy proxy.** Client, traveller and owner names become placeholders before anything reaches the AI provider, and are swapped back on the agency's machine. **AI view** shows exactly what the AI received.
+- **Privacy proxy.** Client, traveller and staff names become placeholders before anything reaches the AI provider, and are swapped back on the agency's machine. **AI view** shows exactly what the AI received.
 - **Public verification, no wallet.** Every invoice line has a **Verify** link that recomputes the order reference in the browser and reads the Midnight ledger. No names are shown or stored on chain.
 - **Encrypted backups on Lumera Cascade.** Records are sealed on the agency's machine (scrypt + AES-256-GCM) and stored on Cascade. Restore from the backup ID and passphrase.
 - **Live public demo, hardened.** Guest sessions, owner actions only on the owner's own machine, rate and size limits, secrets masked in logs, one wallet action at a time, nightly reset.
@@ -86,7 +86,7 @@ the client's real names.*
 <img src="docs/screenshots/06-wave3-verify.jpg" width="49%" alt="Verified: $768.00 paid for order NA-7B64LO7, checked against the public Midnight ledger">
 </p>
 
-Run your own copy: [docs/WAVE3.md](docs/WAVE3.md) (Midnight Preprod, ledger 9). The table above was recorded on a local Midnight network on Nov 7; the same flow now runs on Preprod.
+Run your own copy: [docs/WAVE3.md](docs/WAVE3.md) (Midnight Preprod, ledger 9). The table above was recorded on a local Midnight network on Nov 7. The same app now runs on Preprod; its first payment is shown above.
 
 The full **Mandate Travel** edition adds staff accounts with roles and 2-step sign-in, a tamper-evident audit log, AI guardrails and misuse reporting, encrypted travel documents, saved assistant history and client statements. Those modules are not part of this open-source repository.
 
@@ -181,19 +181,19 @@ point of delegating), or let whatever it transacts with keep a record of
 everything it did on your behalf (a new surveillance log, one step removed
 from you instead of on you).
 
-Charles Hoskinson has made two separate, sourced points about this kind of
-problem in 2026: that cloud AI platforms can expose people's unpublished
-work and ideas once they're handed over (36crypto.com, reporting on his
-researcher warning), and separately, at Consensus Miami, that privacy
-becomes essential once AI agents start handling payments, commerce, and
-decisions on someone's behalf (songmarketcap.com's Consensus Miami recap).
-Mandate is aimed at the second point directly: let an agent prove it's
-authorized to act, within a budget, without disclosing who it's acting for
-or building a record of everything it's done.
+Mandate takes the first option and removes its danger: the agent gets a
+standing authorization, but the contract caps what it can spend per period
+and the owner can revoke it instantly. The payment trail on the public ledger
+carries no names, and the AI provider never sees client names.
+
+What it does not change: a supplier still receives the details it needs to
+deliver (for a flight, the passengers' names) and keeps its own order
+records. Mandate removes the identity link from the public payment record,
+not from the order itself.
 
 ## What this does
 
-Mandate gets the enforcement without the record. It combines three standard
+Mandate gets the enforcement without a public record tied to anyone. It combines three standard
 privacy building blocks on Midnight: a Merkle tree of grants, a
 zero-knowledge proof that the caller holds one of them, and a nullifier
 that stops the same request from being paid twice. (How each one works is
@@ -204,14 +204,18 @@ explained in "The technology underneath" below.)
   dollar ceiling set for that category.
 - The **agent** holds a secret key. It never registers its real identity
   anywhere; its on-chain presence is a one-way hash.
-- Any **counterparty** (a merchant, an API, a service) can call `exercise()`
-  to have the agent prove, in one proof: this agent is currently authorized
-  by a real principal, for this category, and hasn't been revoked; this
-  specific request hasn't been processed before; and its cumulative spend
-  this period, plus this amount, doesn't exceed the category's cap.
-- The counterparty gets a proof that the agent is authorized and within
-  budget. It does not learn who the principal is, the agent's real
-  identity, or what the category means. **The budget itself is not
+- To pay, the **agent** calls `exercise()` from its own machine. In one
+  zero-knowledge proof it shows: it is currently authorized by the
+  principal for this category and hasn't been revoked; this specific
+  request hasn't been processed before; and its spend this period, plus
+  this amount, doesn't exceed the category's cap. The network checks the
+  proof before anything is recorded.
+- The **counterparty** (a merchant, an API, a service) doesn't need to
+  trust the agent. It recomputes its own order reference and reads the
+  public ledger: if `paidOrders` shows that order at that amount, a valid,
+  within-budget payment authorization was recorded. The ledger doesn't tell
+  it who the principal is, the agent's real identity, or what the category
+  means. **The budget itself is not
   private:** the cap per category, the running total and each spend amount
   are plain numbers on the public ledger. What they can't be tied to is a
   person or company. Anyone watching the chain can also tell which of an
@@ -223,7 +227,8 @@ explained in "The technology underneath" below.)
 |---|---|
 | Principal | Nothing new about individual transactions. Writes a grant. |
 | Agent | Its own authorizations. Holds one secret key. |
-| Counterparty | "Valid, unspent request, within budget" — plus whatever the public ledger shows anyone (cap, running total, amount). Not who is behind the agent. |
+| Counterparty (merchant) | From the ledger: "this order was paid this amount within a valid mandate", plus what the ledger shows anyone (cap, running total, amount). Not who is behind the agent. In the travel app the supplier also receives the passenger details it needs to ticket, sent directly from the agency's records, never through the AI or the chain. |
+| AI provider | Placeholders (Client-B3F7, Traveller-FD23), never client, traveller or staff names. |
 | The chain | Opaque 32-byte values, a category, and a running total — including the agent's pseudonym on every call. |
 
 ## The technology underneath
@@ -240,8 +245,8 @@ explained in "The technology underneath" below.)
 - **Compact** is the language the rules are written in. Each `circuit`
   becomes a proof system. Private inputs (the agent's secret key, its grant
   and the Merkle path to it) are **witnesses**: they stay on the caller's
-  machine. Anything written to the public ledger must be marked
-  `disclose()`, so data can't leak by accident.
+  machine. The compiler refuses to write private data to the public
+  ledger unless it is explicitly marked with `disclose()`.
 - **Hashes as pseudonyms.** The agent's on-chain identity is a one-way hash
   of its secret key. Every hash carries a label (`mandate:agent:v1`,
   `mandate:order:v1`, …) so a value made for one purpose can't be reused
@@ -252,8 +257,9 @@ explained in "The technology underneath" below.)
   the caller's secret key, so nobody can use someone else's grant.
 - **Nullifiers.** Each request produces a one-time tag recorded in
   `spentRequests`. The same request can't be processed twice.
-- **Per-period budget.** A running total per category is checked against
-  the cap on every payment and resets with `advancePeriod`.
+- **Per-period budget.** A running total per agent and category is checked
+  against the category's cap on every payment and resets with
+  `advancePeriod`.
 
 ### Two design choices
 
@@ -262,7 +268,12 @@ explained in "The technology underneath" below.)
    every call and never used up. Replay protection applies to each
    **request** instead: its id is nullified, so the same purchase can't be
    processed twice, while the grant stays valid for the next one.
-2. **Revocation takes effect immediately.** A compromised or misbehaving
+2. **The contract enforces the budget, not a human click.** Agents using the
+   REST API or MCP pay on their own within the cap; over-budget or revoked
+   payments fail. The built-in chat assistant additionally asks for a "yes"
+   before each payment, as an extra safety step for the demo, and bookings
+   over a trip's budget go to the owner's Approvals.
+3. **Revocation takes effect immediately.** A compromised or misbehaving
    agent has to be stopped right away, not just blocked from getting new
    grants. So `exercise()` re-checks the agent's active/revoked status on
    every call.
@@ -342,19 +353,19 @@ tests and an on-chain check you can run yourself: [docs/CASCADE.md](docs/CASCADE
 
 ## Circuits
 
-Sizes as reported by the compiler, confirmed 2026-09-14. `k` is the
+Sizes measured on Nov 27, 2026 with Compact 0.36.1 (`zkir-v3 mock-compile`). `k` is the
 circuit-size parameter: a circuit has 2^k rows, and each +1 in k roughly
 doubles proving time and memory.
 
 | Circuit | k | rows | Caller | Does |
 |---|---|---|---|---|
-| `exercise` | 15 | 21,709 | anyone (the counterparty) | The core proof: authorized, not revoked, request not replayed, within budget |
-| `issueAuthorization` | 14 | 10,844 | principal | Grants a registered agent standing authorization in a category |
-| `registerAgent` | 13 | 4,457 | principal | Marks an agent id active |
-| `revokeAgent` | 13 | 4,457 | principal | Marks an agent id inactive — checked live at every `exercise()` |
-| `setCategoryLimit` | 13 | 4,281 | principal | Sets the per-period spend ceiling for a category |
-| `advancePeriod` | 13 | 4,244 | principal | Rolls the period forward; every quota resets |
-| `isAgent` | 9 | 338 | anyone (read) | Whether an agent id is currently active |
+| `exercise` | 15 | 19,965 | the agent | The core proof: authorized, not revoked, request not replayed, within budget, order not already paid |
+| `issueAuthorization` | 14 | 9,873 | principal | Grants a registered agent standing authorization in a category |
+| `registerAgent` | 13 | 3,961 | principal | Marks an agent id active |
+| `revokeAgent` | 13 | 3,961 | principal | Marks an agent id inactive — checked live at every `exercise()` |
+| `setCategoryLimit` | 13 | 3,916 | principal | Sets the per-period spend ceiling for a category |
+| `advancePeriod` | 13 | 3,895 | principal | Rolls the period forward; every quota resets |
+| `isAgent` | 8 | 146 | anyone (read) | Whether an agent id is currently active |
 
 `exercise` is the expensive one, as expected: it does the Merkle membership
 proof, the nullifier check and the budget check in one circuit.
