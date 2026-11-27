@@ -70,8 +70,8 @@ The commercial edition adds what a staffed agency needs to run on it day to day.
 
 | When (target) | Milestone |
 |---|---|
-| Nov 2026 | Wave 3: working product on a local Midnight network, end-to-end tested |
-| Dec 2026 – Jan 2027 | Close the privacy gaps (unlinkable agents, private budgets); move to the ledger 9 stack; run on Preview; contract-to-contract checkout; choose hosting (hosted, with a self-hosted option) |
+| Nov 2026 | Wave 3 (done): working product, end-to-end tested; moved to the ledger 9 stack and live on Midnight Preprod with a first real payment; public demo; ZK audit |
+| Dec 2026 – Jan 2027 | Close the privacy gaps (unlinkable agents, private budgets); contract-to-contract checkout; choose hosting (hosted, with a self-hosted option) |
 | Q1 2027 | Pilot with 2–3 agencies, then 3–5; connect one real booking source; choose a settlement path; external review of the contract and privacy proxy; website and first case study |
 | Q2 2027 | First paying customers |
 | 2027 | Private composability and private settlement as Midnight ships them; first verticals beyond travel |
