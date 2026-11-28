@@ -84,6 +84,25 @@ body.popout .app{grid-template-columns:minmax(0,1fr)!important;height:100vh}body
 code{font:12px ui-monospace,Menlo,monospace}
 @media (max-width:1450px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.g3{grid-template-columns:1fr}}
 @media (max-width:1100px){.app{grid-template-columns:0 minmax(0,1fr) 340px}aside{visibility:hidden;padding:0;border:0}.search{display:none}}
+/* Phones: one column. The page scrolls under a horizontal menu; the assistant opens full screen. */
+@media (max-width:760px){
+.top{height:auto;min-height:52px;padding:8px 12px;gap:8px;flex-wrap:wrap}.ws,.search,.me,#b-dock{display:none!important}.top{flex-wrap:nowrap;height:52px}
+.live{font-size:11px;padding:3px 8px;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+.app,.app.nochat{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:calc(100dvh - 52px)}
+aside{visibility:visible!important;flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden;padding:6px 8px!important;border-right:0!important;border-bottom:1px solid var(--line)!important;white-space:nowrap;gap:4px;-webkit-overflow-scrolling:touch}
+aside .sl,aside #agents,aside>div[style*="flex:1"]{display:none}
+aside nav{display:flex;flex-direction:row;gap:4px}aside nav a{padding:6px 10px;font-size:13px;flex:0 0 auto}
+main{padding:14px 12px 90px}
+.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+main table{display:block;overflow-x:auto;max-width:100%}
+.chat{position:fixed;left:0;right:0;bottom:0;top:52px;z-index:55;border-left:0}
+.app.nochat .chat{display:none}
+.chat-resize,.chat-size,#b-pop{display:none!important}
+.msg{max-width:100%}
+#demobar{left:8px!important;right:8px;bottom:8px!important;max-width:none!important;font-size:12px!important;padding:10px 12px!important}
+body:has(.app:not(.nochat)) #demobar{display:none}
+#b-chat{background:var(--acc);color:#fff;border-color:var(--acc);white-space:nowrap;flex:0 0 auto}
+}
 </style></head><body>
 <div class="top">
   <div class="brand"><span class="mk">M</span>Mandate <b>Travel</b></div>
@@ -493,7 +512,11 @@ $('#chat-in').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.
 $('#chat-in').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(140,e.target.scrollHeight)+'px'});
 $$('#sugg span').forEach(s=>s.onclick=()=>send(s.textContent));
 $('#b-newchat').onclick=()=>{chatId=newId();keepChat();hideHist();welcome();chatStatus()};
-$('#b-chat').onclick=()=>$('#app').classList.toggle('nochat');
+const phone=()=>matchMedia('(max-width:760px)').matches;
+function chatBtn(){const open=!$('#app').classList.contains('nochat');$('#b-chat').textContent=phone()&&open?'Close':'Assistant'}
+$('#b-chat').onclick=()=>{$('#app').classList.toggle('nochat');chatBtn()};
+new MutationObserver(chatBtn).observe($('#app'),{attributes:true,attributeFilter:['class']});matchMedia('(max-width:760px)').addEventListener('change',chatBtn);chatBtn();
+if(phone())$('#app').classList.add('nochat');addEventListener('hashchange',()=>{if(phone())$('#app').classList.add('nochat')});
 (()=>{const app=$('#app'),h=$('#chat-resize');const set=w=>{w=Math.max(300,Math.min(Math.round(innerWidth*0.65),w));app.style.setProperty('--chatw',w+'px');try{localStorage.setItem('mt-chatw',w)}catch{}};
   try{const w=+localStorage.getItem('mt-chatw');if(w)set(w)}catch{}
   h.addEventListener('mousedown',e=>{e.preventDefault();h.classList.add('on');document.body.classList.add('resizing');app.classList.remove('nochat');

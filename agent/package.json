@@ -13,6 +13,7 @@
     "serve": "tsx --env-file-if-exists=.env src/serve.ts",
     "reset-owner": "tsx src/reset-owner.ts",
     "test": "vitest run test",
+    "demo:stats:preprod": "MN_NETWORK=preprod tsx src/demo-stats.ts",
     "wallet:info:preprod": "MN_NETWORK=preprod tsx --env-file-if-exists=.env src/wallet-cli.ts info",
     "wallet:dust:preprod": "MN_NETWORK=preprod tsx --env-file-if-exists=.env src/wallet-cli.ts dust",
     "serve:preprod": "MN_NETWORK=preprod tsx --env-file-if-exists=.env src/serve.ts",
