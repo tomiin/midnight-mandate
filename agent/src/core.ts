@@ -338,6 +338,13 @@ export function startServices() {
     // Sign-in, team and audit routes, and the login page.
     if (await authRoutes(req, res, () => readFileSync(resolve(webDir, 'login.html'), 'utf8'))) return true;
     const url = (req.url ?? '').split('?')[0];
+    // Public images for the sign-in page (web/img). Plain file names only, so nothing outside that folder can be read.
+    const im = /^\/img\/([a-z0-9-]{1,40})\.(webp|jpg|png)$/.exec(url);
+    if (im && req.method === 'GET') {
+      const f = resolve(webDir, 'img', `${im[1]}.${im[2]}`);
+      if (!existsSync(f)) { res.writeHead(404); res.end(); return true; }
+      res.writeHead(200, { 'Content-Type': `image/${im[2] === 'jpg' ? 'jpeg' : im[2]}`, 'Cache-Control': 'public, max-age=86400' }); res.end(readFileSync(f)); return true;
+    }
     // Public, no sign-in: anyone holding an invoice can check a booking against the ledger.
     if (url === '/verify') { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); res.end(readFileSync(resolve(webDir, 'verify.html'), 'utf8')); return true; }
     if (url === '/api/verify-order') {

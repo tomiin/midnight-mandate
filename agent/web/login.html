@@ -10,6 +10,14 @@
 .hero h1{font-size:28px;line-height:1.25;font-weight:600;margin:0 0 12px;max-width:520px}.hero p{color:#CFE6E6;max-width:480px;margin:0;font-size:14px}
 .facts{display:flex;gap:28px;color:#CFE6E6;font-size:13px}.facts b{display:block;color:#fff;font-size:15px}
 .side{display:grid;place-items:center;padding:40px}
+.dest{margin:0 0 30px}.dest .lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9FC9C7;margin:0 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:600px}
+.tile{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;background:linear-gradient(transparent,rgba(8,30,33,.85));line-height:1.2}
+.tile .cap span{display:block;font-size:14px;font-weight:600;color:#fff}.tile .cap i{font-style:normal;font-size:11px;color:#CFE6E6}
+.dest .more{font-size:12px;color:#9FC9C7;margin-top:10px}
+.side{position:relative;overflow:hidden}.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 70%;opacity:.28;filter:saturate(.8);pointer-events:none}
+form{position:relative;z-index:1;box-shadow:0 10px 40px rgba(15,46,51,.08);background:rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+
 form{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
 h2{margin:0 0 4px;font-size:22px;font-weight:600}.sub{color:var(--mute);margin:0 0 20px;font-size:14px}
 label{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px}
@@ -21,10 +29,11 @@ button{width:100%;margin-top:20px;font:inherit;font-weight:600;padding:11px;bord
 </style></head><body>
 <div class="hero">
   <div class="brand"><span class="mk" title="Mandate"><svg viewBox="144 136 224 240" width="26" height="26" aria-hidden="true" fill="currentColor"><rect x="160" y="152" width="192" height="32"/><circle cx="256" cy="296" r="64"/></svg></span>Mandate <b>Travel</b></div>
-  <div><h1>Your agents book. Your mandate decides what they can spend.</h1><p>Every booking is paid with a zero-knowledge proof on Midnight. The public ledger shows it's authorized and within budget, never who your clients are.</p></div>
+  <div><div class="dest"><div class="lbl">Where the agent books (simulated)</div><div class="tiles"><div class="tile"><img src="/img/dest-sydney.jpg" alt="Sydney, Opera House" loading="lazy"><div class="cap"><span>Sydney</span><i>Opera House · Australia</i></div></div><div class="tile"><img src="/img/dest-paris.jpg" alt="Paris, Eiffel Tower" loading="lazy"><div class="cap"><span>Paris</span><i>Eiffel Tower · Europe</i></div></div><div class="tile"><img src="/img/dest-new-york.jpg" alt="New York, Statue of Liberty" loading="lazy"><div class="cap"><span>New York</span><i>Statue of Liberty · North America</i></div></div><div class="tile"><img src="/img/dest-mumbai.jpg" alt="Mumbai, Gateway of India" loading="lazy"><div class="cap"><span>Mumbai</span><i>Gateway of India · India</i></div></div><div class="tile"><img src="/img/dest-buenos-aires.jpg" alt="Buenos Aires, Obelisco" loading="lazy"><div class="cap"><span>Buenos Aires</span><i>Obelisco · South America</i></div></div><div class="tile"><img src="/img/dest-nairobi.jpg" alt="Nairobi, National Park" loading="lazy"><div class="cap"><span>Nairobi</span><i>National Park · Africa</i></div></div></div><div class="more" id="destMore">and more</div><div class="more" style="opacity:.7;margin-top:2px">Illustrative images. Suppliers and bookings are simulated.</div></div><h1>Your agents book. Your mandate decides what they can spend.</h1><p>Every booking is paid with a zero-knowledge proof on Midnight. The public ledger shows it's authorized and within budget, never who your clients are.</p></div>
   <div class="facts"><div><b>Private</b>Clients stay off chain</div><div><b>Accountable</b>Every action signed and logged</div><div><b>Enforced</b>Over-budget is refused</div></div>
 </div>
 <div class="side">
+<img class="scene" src="/img/agency-team.jpg" alt="" aria-hidden="true">
   <form id="f" autocomplete="on">
     <h2 id="t">Sign in</h2><p class="sub" id="s">Harbor &amp; Co. Travel back office</p>
     <div id="nameRow" style="display:none"><label for="name">Your name</label><input id="name" autocomplete="name"></div>
@@ -41,7 +50,7 @@ button{width:100%;margin-top:20px;font:inherit;font-weight:600;padding:11px;bord
 <script>
 const $=s=>document.querySelector(s);let setup=false;
 fetch('/api/auth/state').then(r=>r.json()).then(s=>{if(s.user){location.href='/';return}
-  if(s.demo){$('#demoRow').style.display='block';if(s.destinations){$('#destRow').textContent=`Destinations are simulated. You can choose from these ${s.destinations.length} only: ${s.destinations.map(d=>d.replace(/ \(.*\)/,'')).join(', ')}.`}$('#forgot').style.display='none';$('#u').required=false;$('#p').required=false}
+  if(s.demo){$('#demoRow').style.display='block';if(s.destinations){$('#destMore').textContent=`${s.destinations.length} cities in all: Africa, Asia, Australia, Europe, the Americas and the Caribbean.`;$('#destRow').textContent=`Destinations are simulated. You can choose from these ${s.destinations.length} only: ${s.destinations.map(d=>d.replace(/ \(.*\)/,'')).join(', ')}.`}$('#forgot').style.display='none';$('#u').required=false;$('#p').required=false}
   if(s.setupNeeded){setup=true;$('#t').textContent='Set up the owner account';$('#s').textContent='First run. This account controls the mandate and the team.';$('#nameRow').style.display='block';$('#name').required=true;$('#p').autocomplete='new-password';$('#b').textContent='Create account';$('#n').textContent='Use a password of at least 12 characters. It is stored only as a hash on this machine.';$('#forgot').style.display='none'}});
 $('#f').onsubmit=async e=>{e.preventDefault();$('#e').textContent='';$('#b').disabled=true;
   try{const r=await fetch(setup?'/api/auth/setup':'/api/auth/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:$('#name').value,username:$('#u').value,password:$('#p').value,code:$('#c').value})});
